@@ -438,7 +438,7 @@ private def LogConcavity.statement : Prop :=
 private theorem LogConcavity.statement_eq : wishpool_target_prop.{u} = LogConcavity.statement.{u} := by
   rfl
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+private theorem LogConcavity.negation : ¬ wishpool_target_prop.{u} := by
   rw [LogConcavity.statement_eq]
   intro h
   have hm := h ((ULift.{u} (Fin 9))) LogConcavity.graph.{u} LogConcavity.graph_unicyclic.{u}.1
@@ -448,3 +448,6 @@ theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
   have h6 := (LogConcavity.coeff_eq_count.{u} 6).trans LogConcavity.counts.{u}.2.2
   rw [show 4 + 2 = 6 by decide, show 4 + 1 = 5 by decide, h4, h5, h6] at hm
   norm_num at hm
+
+theorem wishpool_disproof : ¬ wishpool_target_prop :=
+  LogConcavity.negation
